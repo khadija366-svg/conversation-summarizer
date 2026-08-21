@@ -1,0 +1,222 @@
+[
+  {
+    "id": 1,
+    "category": "delayed_order",
+    "format": "chat",
+    "transcript": "Customer: My order #8821 was supposed to arrive on Monday and it still hasn't shown up. It's Thursday now.\nAgent: I'm sorry for the delay. Let me check the tracking... it looks like the package is stuck at the regional facility.\nCustomer: Can you get it moving or just refund me?\nAgent: I've escalated it with the carrier and requested expedited handling. If it hasn't arrived by Saturday, we'll issue a full refund automatically.\nCustomer: Okay, I'll wait until Saturday then.",
+    "expected": {
+      "sentiment": "negative",
+      "resolution_status": "unresolved",
+      "follow_up_required": true
+    }
+  },
+  {
+    "id": 2,
+    "category": "refund_request",
+    "format": "chat",
+    "transcript": "Customer: I returned my shoes two weeks ago and still don't see a refund.\nAgent: Let me look into that. I can see the return was received on the 3rd, but the refund was never processed - I apologize.\nAgent: I've just processed a refund of $64.99 to your original payment method. It should post within 3-5 business days.\nCustomer: Thank you, appreciate you sorting it out.",
+    "expected": {
+      "sentiment": "positive",
+      "resolution_status": "resolved",
+      "follow_up_required": false
+    }
+  },
+  {
+    "id": 3,
+    "category": "subscription_cancellation",
+    "format": "call",
+    "transcript": "Agent: Thanks for calling, how can I help?\nCustomer: I want to cancel my premium subscription, I'm not using it anymore.\nAgent: No problem, I can do that for you. Can you confirm the email on the account?\nCustomer: It's [email protected].\nAgent: Great, I've cancelled the subscription effective at the end of this billing cycle on the 14th. You won't be charged again after that.\nCustomer: Perfect, thanks.",
+    "expected": {
+      "sentiment": "neutral",
+      "resolution_status": "resolved",
+      "follow_up_required": false
+    }
+  },
+  {
+    "id": 4,
+    "category": "duplicate_charge",
+    "format": "chat",
+    "transcript": "Customer: I was charged twice for order #4471 this morning.\nAgent: I'm sorry about that! Let me check... yes, I see a duplicate charge of $42.00.\nCustomer: Yeah that's what I thought, can you fix it?\nAgent: I've refunded the duplicate charge, it'll show in 3-5 business days.\nCustomer: Great, thank you!",
+    "expected": {
+      "sentiment": "neutral",
+      "resolution_status": "resolved",
+      "follow_up_required": false
+    }
+  },
+  {
+    "id": 5,
+    "category": "wrong_product",
+    "format": "chat",
+    "transcript": "Customer: I ordered the blue backpack but you sent me a black one.\nAgent: I'm really sorry about that mix-up. I'll send out the correct blue backpack right away, no charge, and you can keep or return the black one.\nCustomer: Alright, how long will the new one take?\nAgent: It should ship out today and arrive within 4-6 business days.\nCustomer: Fine, I guess I'll just wait and see.",
+    "expected": {
+      "sentiment": "negative",
+      "resolution_status": "resolved",
+      "follow_up_required": true
+    }
+  },
+  {
+    "id": 6,
+    "category": "damaged_product",
+    "format": "call",
+    "transcript": "Customer: The blender I received is cracked on the side, it must have broken in shipping.\nAgent: I'm so sorry to hear that. Could you send us a photo so we can process a replacement?\nCustomer: I already emailed one before this call.\nAgent: I see it now, thank you. I've approved a replacement, it'll ship within 2 business days.\nCustomer: This is honestly the third time something's arrived broken from you guys, it's ridiculous.",
+    "expected": {
+      "sentiment": "frustrated",
+      "resolution_status": "resolved",
+      "follow_up_required": true
+    }
+  },
+  {
+    "id": 7,
+    "category": "password_account_issue",
+    "format": "chat",
+    "transcript": "Customer: I can't reset my password, the reset email never arrives.\nAgent: Let's check - can you confirm the email address on file?\nCustomer: [email protected]\nAgent: I see the account, but I don't see any reset emails failing to send on our end. Could you check your spam folder?\nCustomer: Nothing there either.\nAgent: I've manually triggered a password reset link to be sent again. Let me know if it still doesn't arrive within 10 minutes.",
+    "expected": {
+      "sentiment": "negative",
+      "resolution_status": "unresolved",
+      "follow_up_required": true
+    }
+  },
+  {
+    "id": 8,
+    "category": "account_locked",
+    "format": "call",
+    "transcript": "Customer: My account got locked after I tried logging in a few times, I don't know why.\nAgent: That's usually triggered by multiple failed login attempts. I've verified your identity and unlocked the account now.\nCustomer: Oh good, let me try logging in... yep, that worked. Thanks.\nAgent: Glad to hear it. Is there anything else?\nCustomer: No that's it.",
+    "expected": {
+      "sentiment": "positive",
+      "resolution_status": "resolved",
+      "follow_up_required": false
+    }
+  },
+  {
+    "id": 9,
+    "category": "payment_failure",
+    "format": "chat",
+    "transcript": "Customer: My payment keeps failing at checkout even though my card works everywhere else.\nAgent: Sorry about that. Can you tell me what error message you're seeing?\nCustomer: It just says \"payment could not be processed.\"\nAgent: I've checked our payment processor logs and don't see an obvious cause. I'm escalating this to our payments team, they'll follow up by email within 24 hours.\nCustomer: Alright, I really need this order placed soon though.",
+    "expected": {
+      "sentiment": "frustrated",
+      "resolution_status": "unresolved",
+      "follow_up_required": true
+    }
+  },
+  {
+    "id": 10,
+    "category": "address_change",
+    "format": "chat",
+    "transcript": "Customer: I need to change the shipping address on order #5590, I moved.\nAgent: Sure, what's the new address?\nCustomer: 214 Maple Street, Apt 3B, Springfield.\nAgent: Done - I've updated the shipping address on order #5590. It hasn't shipped yet, so this should apply without issue.\nCustomer: Great, thanks for the quick help.",
+    "expected": {
+      "sentiment": "positive",
+      "resolution_status": "resolved",
+      "follow_up_required": false
+    }
+  },
+  {
+    "id": 11,
+    "category": "product_information_request",
+    "format": "chat",
+    "transcript": "Customer: Does the Model X air purifier work in a room around 400 sq ft?\nAgent: Yes, the Model X is rated for rooms up to 450 sq ft, so that should work well.\nCustomer: Does it come in a quieter mode for nighttime?\nAgent: Yes, it has a sleep mode that runs at a lower fan speed and dims the display.\nCustomer: Perfect, that's exactly what I wanted to know.",
+    "expected": {
+      "sentiment": "positive",
+      "resolution_status": "resolved",
+      "follow_up_required": false
+    }
+  },
+  {
+    "id": 12,
+    "category": "customer_complaint",
+    "format": "call",
+    "transcript": "Customer: I've called three times this week about the same billing error and nobody has fixed it!\nAgent: I'm very sorry for the repeated trouble. Can you walk me through what's happening?\nCustomer: I keep getting charged the old price even after I upgraded my plan a month ago.\nAgent: I see the issue now - your account wasn't migrated to the new pricing tier. I've corrected it and refunded the overcharges from the past month, $37.50 total.\nCustomer: It's about time, this has been a nightmare.",
+    "expected": {
+      "sentiment": "frustrated",
+      "resolution_status": "resolved",
+      "follow_up_required": false
+    }
+  },
+  {
+    "id": 13,
+    "category": "technical_problem",
+    "format": "chat",
+    "transcript": "Customer: The app crashes every time I try to upload a photo.\nAgent: Sorry about that. What device and app version are you using?\nCustomer: iPhone 14, app version 6.2.1.\nAgent: Thanks, that's a known bug in that version. A fix is scheduled to be released in the next update, expected next week.\nCustomer: Okay, guess I'll wait for the update.",
+    "expected": {
+      "sentiment": "negative",
+      "resolution_status": "unresolved",
+      "follow_up_required": true
+    }
+  },
+  {
+    "id": 14,
+    "category": "shipping_question",
+    "format": "chat",
+    "transcript": "Customer: Do you ship to Canada, and how much is it usually?\nAgent: Yes, we ship to Canada. Standard shipping is $12.99 and takes 7-10 business days.\nCustomer: Is there a faster option?\nAgent: Yes, expedited shipping is $24.99 and takes 3-5 business days.\nCustomer: Got it, thanks for the info.",
+    "expected": {
+      "sentiment": "neutral",
+      "resolution_status": "resolved",
+      "follow_up_required": false
+    }
+  },
+  {
+    "id": 15,
+    "category": "discount_request",
+    "format": "chat",
+    "transcript": "Customer: I've been a loyal customer for 3 years, is there any discount available on my next order?\nAgent: I appreciate your loyalty! I can apply a 15% loyalty discount code to your account: LOYAL15, valid for the next 30 days.\nCustomer: Awesome, thank you so much!",
+    "expected": {
+      "sentiment": "positive",
+      "resolution_status": "resolved",
+      "follow_up_required": false
+    }
+  },
+  {
+    "id": 16,
+    "category": "product_exchange",
+    "format": "call",
+    "transcript": "Customer: I ordered a medium jacket but it's too small, can I exchange it for a large?\nAgent: Sure thing, I've set up an exchange - the large will ship out once we receive the medium back, or you can request it ship now with a prepaid return label for the medium.\nCustomer: Ship the large now please, I'll return the other one this week.\nAgent: Done, the large is on its way and a prepaid return label has been emailed to you.\nCustomer: Great, thank you.",
+    "expected": {
+      "sentiment": "positive",
+      "resolution_status": "resolved",
+      "follow_up_required": true
+    }
+  },
+  {
+    "id": 17,
+    "category": "missing_item",
+    "format": "chat",
+    "transcript": "Customer: My order arrived but one item is missing - the phone case wasn't in the box.\nAgent: I'm sorry about that. I've checked the order and confirmed the phone case wasn't included in the shipment.\nCustomer: So what happens now?\nAgent: I'm shipping the missing phone case separately, it should arrive within 3-5 business days at no extra cost.\nCustomer: Alright, hopefully it actually shows up this time.",
+    "expected": {
+      "sentiment": "negative",
+      "resolution_status": "unresolved",
+      "follow_up_required": true
+    }
+  },
+  {
+    "id": 18,
+    "category": "positive_feedback",
+    "format": "chat",
+    "transcript": "Customer: Just wanted to say the customer service I got yesterday was fantastic, the agent was super helpful with my return.\nAgent: That's wonderful to hear, thank you so much for letting us know! I'll pass this along to the team.\nCustomer: You're welcome, keep up the great work!",
+    "expected": {
+      "sentiment": "positive",
+      "resolution_status": "resolved",
+      "follow_up_required": false
+    }
+  },
+  {
+    "id": 19,
+    "category": "warranty_issue",
+    "format": "call",
+    "transcript": "Customer: My laptop stopped turning on and it's only 8 months old, it should still be under warranty.\nAgent: Let me check... yes, it's covered under our 12-month warranty. I'm scheduling a technician to come diagnose it tomorrow between 10am and 2pm.\nCustomer: Okay, I'll make sure someone's home.\nAgent: Great, you'll get a confirmation text an hour before the technician arrives.",
+    "expected": {
+      "sentiment": "neutral",
+      "resolution_status": "resolved",
+      "follow_up_required": true
+    }
+  },
+  {
+    "id": 20,
+    "category": "unclear_customer_request",
+    "format": "chat",
+    "transcript": "Customer: hey\nAgent: Hi there! How can I help you today?\nCustomer: my thing isn't working right\nAgent: I'm sorry to hear that - could you tell me a bit more about what's happening? What product or service are you referring to?\nCustomer: idk it just seems off, never mind I'll figure it out",
+    "expected": {
+      "sentiment": "neutral",
+      "resolution_status": "unclear",
+      "follow_up_required": false
+    }
+  }
+]
