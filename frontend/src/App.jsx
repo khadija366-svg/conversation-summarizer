@@ -10,6 +10,7 @@ import EmptyState from "./components/EmptyState.jsx";
 import LoadingState from "./components/LoadingState.jsx";
 import ErrorMessage from "./components/ErrorMessage.jsx";
 import SummaryResult from "./components/SummaryResult.jsx";
+import AskQuestion from "./components/AskQuestion.jsx";
 import { summarizeConversation, SummarizeApiError } from "./services/api.js";
 
 export default function App() {
@@ -114,7 +115,12 @@ export default function App() {
               onRetry={runSummarize}
             />
           )}
-          {status === "success" && result && <SummaryResult result={result} />}
+          {status === "success" && result && (
+            <>
+              <SummaryResult result={result} />
+              <AskQuestion transcript={transcript} disabled={status !== "success"} />
+            </>
+          )}
         </section>
       </main>
     </div>

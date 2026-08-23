@@ -689,3 +689,115 @@ body {
     min-height: 180px;
   }
 }
+/* ==========================================================================
+   Ask a Question card
+   ========================================================================== */
+.ask-question-card {
+  margin-top: 26px;
+  padding-top: 26px;
+  border-top: 1px solid rgba(207, 192, 221, 0.4);
+}
+
+.ask-question-hint {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin: 0 0 16px;
+}
+
+.ask-question-input-row {
+  display: flex;
+  gap: 10px;
+}
+
+.ask-question-input {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  color: var(--text-dark);
+  background: var(--white-glass-strong);
+  border: 1.5px solid rgba(207, 192, 221, 0.55);
+  border-radius: var(--radius-pill);
+  padding: 13px 20px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ask-question-input::placeholder {
+  color: var(--text-faint);
+}
+
+.ask-question-input:focus {
+  outline: none;
+  border-color: var(--pink);
+  box-shadow: 0 0 0 4px rgba(233, 168, 196, 0.22);
+}
+
+.ask-question-input:disabled {
+  opacity: 0.7;
+}
+
+.ask-question-btn {
+  flex: none;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--white);
+  background: linear-gradient(135deg, #e9a8c4 0%, #cfa9d6 100%);
+  border: none;
+  padding: 12px 26px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  box-shadow: 0 10px 22px -10px rgba(216, 132, 170, 0.55);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.ask-question-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 26px -10px rgba(216, 132, 170, 0.6);
+}
+
+.ask-question-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.ask-question-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+  box-shadow: none;
+}
+
+.ask-question-error {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: #c85c5c;
+  font-weight: 500;
+}
+
+.ask-question-answer {
+  margin-top: 16px;
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: var(--text-dark);
+  background: var(--white-glass-strong);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  border: 1px solid rgba(207, 192, 221, 0.4);
+  animation: rise-in 0.4s ease both;
+}
+
+.ask-question-answer--unanswerable {
+  color: var(--text-muted);
+  font-style: italic;
+  border-color: rgba(216, 128, 128, 0.3);
+}
+
+@media (max-width: 640px) {
+  .ask-question-input-row {
+    flex-direction: column;
+  }
+
+  .ask-question-btn {
+    width: 100%;
+  }
+}

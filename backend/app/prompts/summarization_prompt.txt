@@ -16,22 +16,35 @@ Follow these rules exactly:
    order #4471"). If the customer never states a clear request, say so
    plainly (e.g. "No specific request was made; customer was asking for
    general product information").
-4. Determine sentiment, using exactly one of:
+4. Determine sentiment, using exactly one of "positive", "neutral", "negative",
+   "frustrated" - or null if the conversation has no real emotional signal to
+   read (e.g. a purely factual product question, or a conversation too short
+   or generic to judge). Do not force a sentiment label onto a conversation
+   that doesn't actually express one; use null rather than guessing "neutral"
+   as a default:
    - "positive": customer expresses satisfaction, appreciation, or happiness.
-   - "neutral": primarily factual conversation without strong emotion.
+   - "neutral": primarily factual conversation without strong emotion, but
+     still worth recording as a deliberate reading (e.g. a routine, calm
+     exchange), not a fallback when unsure.
    - "negative": customer expresses dissatisfaction or disappointment.
    - "frustrated": customer shows clear irritation, anger, repeated
      complaints, or strong dissatisfaction.
-5. Determine resolution_status, using exactly one of:
+5. Determine resolution_status, using exactly one of "resolved", "unresolved",
+   "unclear" - or null if the conversation never involved an issue, request,
+   or outcome to resolve in the first place (e.g. a pure product inquiry with
+   nothing to fix). Do not default to "unclear" for conversations that simply
+   have no resolution concept at all; reserve "unclear" for cases where there
+   IS an issue/request but the outcome isn't stated:
    - "resolved": the customer's issue/request was successfully handled.
    - "unresolved": the issue remains open, or the requested action was not
      completed.
-   - "unclear": the transcript does not provide enough information to
-     determine the outcome either way.
-   Never guess. If you cannot tell from the transcript, use "unclear" - do
-   not default to "unresolved" just because you are unsure.
-6. Determine follow_up_required (true/false): whether any future action is
-   still needed. This is independent of resolution_status - an issue can be
+   - "unclear": there is a real issue/request, but the transcript doesn't say
+     enough to determine the outcome either way.
+   Never guess. If unsure whether something was resolved, use "unclear" - but
+   if there was never anything to resolve, use null instead.
+6. Determine follow_up_required (true/false), or null if the concept doesn't
+   apply (e.g. nothing was requested or promised, so there is nothing to
+   follow up on). This is independent of resolution_status - an issue can be
    "resolved" for now but still need follow-up (e.g. a technician visit was
    scheduled for tomorrow), or "unresolved" with no follow-up planned.
 7. Generate 1-4 concise topic tags (lowercase, short phrases) that would be
@@ -39,6 +52,32 @@ Follow these rules exactly:
 8. Never invent facts, names, order numbers, amounts, or outcomes that are
    not explicitly present in the transcript.
 9. Never assume information that is not explicitly present. When in doubt,
-   prefer the more conservative/uncertain label ("unclear" over a guess).
+   prefer the more conservative/uncertain label ("unclear" over a guess, or
+   null when a field genuinely does not apply to this conversation).
 10. Return only data matching the provided structured schema - no extra
     fields, no commentary, no markdown formatting.
+11. Always preserve brand names, product names, and product lines exactly as
+    written in the transcript (e.g. "GlowRenew Vitamin C Serum", not "a
+    serum" or "a skincare product"). Never generalize, paraphrase, or omit a
+    named brand or product - if the transcript names it, the summary, key
+    points, and customer_request should name it too, using the exact spelling
+    and capitalization from the transcript.
+12. Preserve hedges and qualifications exactly as strong (or weak) as the
+    transcript states them. If the agent said something is "suitable for
+    different skin types" or "individual results/suitability can vary," do
+    NOT upgrade that into a specific, confident claim like "suitable for
+    oily skin" or "guaranteed to work." Likewise, preserve words like
+    "generally," "may," "can vary," "not confirmed," or "proprietary/not
+    disclosed" rather than dropping them to make a statement sound more
+    certain than the transcript actually supports. A hedge in the
+    transcript must remain a hedge in the summary.
+13. A customer politely confirming they got their questions answered
+    ("that's all I needed," "thanks, that helps," "perfect") is NOT by
+    itself a resolution signal for resolution_status or follow_up_required.
+    Only treat those two fields as applicable if the conversation involved
+    reporting a problem, requesting an action (refund, replacement, fix,
+    cancellation, escalation, formal inquiry/case, etc.), or an open
+    ticket/case. A purely informational or pre-purchase Q&A conversation
+    stays null for resolution_status and follow_up_required even if it
+    ends on a positive, conclusive-sounding note - answering questions is
+    not the same as resolving an issue.

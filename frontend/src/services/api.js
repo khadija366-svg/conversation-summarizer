@@ -1,5 +1,6 @@
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
 const SUMMARIZE_ENDPOINT = `${API_BASE_URL}/api/conversations/summarize`;
+const ASK_ENDPOINT = `${API_BASE_URL}/api/conversations/ask`;
 const REQUEST_TIMEOUT_MS = 30_000;
 
 /**
@@ -19,7 +20,7 @@ export class SummarizeApiError extends Error {
  * Maps a backend status code to a user-facing message.
  *
  * Contract with the backend:
- *   422 - content problem (too short/too long/unprocessable transcript).
+ *   422 - content problem (too short/too long/unprocessable input).
  *         `detail` is always a specific, ready-to-show message - use it.
  *   429 - Groq rate-limited us.
  *   503 - couldn't reach Groq at all (genuine connectivity issue).
@@ -48,21 +49,20 @@ function friendlyMessageForStatus(status, detail) {
 }
 
 /**
- * Sends a transcript to the backend and returns the parsed, validated
- * summary object. Throws SummarizeApiError with an already-user-friendly
- * message on any failure - components should render `error.message`
- * directly without further translation.
+ * Shared POST helper for both endpoints - handles the fetch, timeout,
+ * network-failure, and status-code-to-message logic in one place so
+ * summarizeConversation and askQuestion don't duplicate it.
  */
-export async function summarizeConversation(transcript) {
+async function postJson(endpoint, body) {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
   let response;
   try {
-    response = await fetch(SUMMARIZE_ENDPOINT, {
+    response = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ transcript }),
+      body: JSON.stringify(body),
       signal: controller.signal,
     });
   } catch (err) {
@@ -78,7 +78,7 @@ export async function summarizeConversation(transcript) {
     // fetch() throws a generic TypeError for network failures / CORS / DNS /
     // "server isn't running" - all of which look the same from the browser.
     throw new SummarizeApiError(
-      "We couldn't reach the summarization service. Please make sure the server is running and try again.",
+      "We couldn't reach the service. Please make sure the server is running and try again.",
       { retryable: true }
     );
   } finally {
@@ -89,7 +89,6 @@ export async function summarizeConversation(transcript) {
   try {
     payload = await response.json();
   } catch {
-    // Response wasn't JSON at all.
     if (!response.ok) {
       throw new SummarizeApiError(friendlyMessageForStatus(response.status), {
         retryable: response.status !== 422,
@@ -104,12 +103,24 @@ export async function summarizeConversation(transcript) {
 
   if (!response.ok) {
     throw new SummarizeApiError(friendlyMessageForStatus(response.status, payload?.detail), {
-      // 422 = content problem - resubmitting the exact same transcript
-      // will just fail again, so don't offer "Try again" for it.
+      // 422 = content problem - resubmitting the exact same input will
+      // just fail again, so don't offer "Try again" for it.
       retryable: response.status !== 422,
       status: response.status,
     });
   }
+
+  return payload;
+}
+
+/**
+ * Sends a transcript to the backend and returns the parsed, validated
+ * summary object. Throws SummarizeApiError with an already-user-friendly
+ * message on any failure - components should render `error.message`
+ * directly without further translation.
+ */
+export async function summarizeConversation(transcript) {
+  const payload = await postJson(SUMMARIZE_ENDPOINT, { transcript });
 
   // Basic shape check so a malformed-but-200 response doesn't crash the UI.
   const requiredFields = [
@@ -130,7 +141,29 @@ export async function summarizeConversation(transcript) {
   if (!isWellFormed) {
     throw new SummarizeApiError(
       "Received an unexpected response from the server. Please try again.",
-      { retryable: true, status: response.status }
+      { retryable: true }
+    );
+  }
+
+  return payload;
+}
+
+/**
+ * Sends a transcript and a free-form question to the backend and returns
+ * { answer, answerable }. Separate endpoint from summarizeConversation -
+ * the question isn't known in advance, so it can't be folded into the
+ * fixed summary schema.
+ */
+export async function askQuestion(transcript, question) {
+  const payload = await postJson(ASK_ENDPOINT, { transcript, question });
+
+  const isWellFormed =
+    payload && typeof payload.answer === "string" && typeof payload.answerable === "boolean";
+
+  if (!isWellFormed) {
+    throw new SummarizeApiError(
+      "Received an unexpected response from the server. Please try again.",
+      { retryable: true }
     );
   }
 
